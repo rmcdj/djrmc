@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>DJRMC | EL RENACIMIENTO</title>
   <style>
     :root {
@@ -31,7 +32,6 @@
       flex-direction: column;
     }
 
-    /* Cabecera / Portada */
     header {
       background: radial-gradient(circle at top center, #1b2036 0%, var(--bg-dark) 75%);
       text-align: center;
@@ -92,7 +92,6 @@
       font-size: 1.05rem;
     }
 
-    /* Contenedor Principal */
     main {
       max-width: 850px;
       width: 100%;
@@ -122,7 +121,6 @@
       box-shadow: 0 0 10px var(--accent-cyan);
     }
 
-    /* Tarjeta de Sesión */
     .session-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -174,7 +172,6 @@
       font-size: 0.95rem;
     }
 
-    /* Reproductor Directo Sin Bloqueos */
     .player-wrapper {
       background-color: #0d0f17;
       padding: 0.85rem 1rem;
@@ -204,7 +201,6 @@
       text-decoration: underline;
     }
 
-    /* Pie de página */
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -214,7 +210,6 @@
       letter-spacing: 1.5px;
     }
 
-    /* Adaptación a móviles */
     @media (max-width: 600px) {
       h1 { font-size: 2.3rem; }
       .session-header { flex-direction: column; text-align: center; }
@@ -251,10 +246,10 @@
       </div>
       
       <div class="player-wrapper">
-        <audio controls src="https://archive.org">
+        <audio controls referrerpolicy="no-referrer" src="https://archive.org/download/a-mis-ninos-de-50-nu-disco-2026/a-mis-ninos-de-50-nu-disco-2026.mp3">
           Tu navegador no soporta el reproductor de audio.
         </audio>
-        <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
+        <a class="direct-link" href="https://archive.org/download/a-mis-ninos-de-50-nu-disco-2026/a-mis-ninos-de-50-nu-disco-2026.mp3" target="_blank" rel="noopener">
           Abrir o descargar MP3 directo ↗
         </a>
       </div>
@@ -269,6 +264,7 @@
 
 </body>
 </html>
+
 
 
 
