@@ -184,9 +184,8 @@
 
     audio {
       width: 100%;
-      height: 40px;
+      height: 42px;
       outline: none;
-      filter: invert(90%) hue-rotate(180deg);
     }
 
     /* Pie de página */
@@ -211,7 +210,7 @@
 
   <header>
     <div class="avatar-container">
-      <img src="assets/alien-dj.png" alt="Alienígena DJ mezclando música">
+      <img src="recursos/alien-dj.png" alt="Alienígena DJ mezclando música">
     </div>
     <p class="tagline">SESIONES · PODCAST · MÚSICA</p>
     <h1>DJRMC</h1>
@@ -227,7 +226,7 @@
     <!-- INICIO DE SESIÓN 1 -->
     <article class="session-card">
       <div class="session-header">
-        <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
+        <img class="session-cover" src="recursos/alien-dj.png" alt="DJRMC">
         <div>
           <p class="session-meta">NU-DISCO · 2026 · 01:05:48</p>
           <h3 class="session-title">A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026</h3>
@@ -236,7 +235,8 @@
       </div>
       
       <div class="player-wrapper">
-        <audio controls preload="none" src="https://archive.org">
+        <audio controls preload="metadata">
+          <source src="https://archive.org" type="audio/mpeg">
           Tu navegador no soporta el reproductor de audio.
         </audio>
       </div>
@@ -251,6 +251,7 @@
 
 </body>
 </html>
+
 
 
 
