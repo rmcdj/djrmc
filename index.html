@@ -262,8 +262,8 @@
         <button class="play-session-btn" onclick="abrirReproductor('https://archive.org')">
           ▶ Escuchar Sesión Ahora
         </button>
-        <a class="direct-link" href="https://archive.org" download>
-          Descargar MP3 ↓
+        <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
+          Ver ficha y descargar en Archive.org ↗
         </a>
       </div>
     </article>
@@ -284,8 +284,8 @@
         <button class="play-session-btn" onclick="abrirReproductor('https://archive.org')">
           ▶ Escuchar Sesión Ahora
         </button>
-        <a class="direct-link" href="https://archive.org" download>
-          Descargar MP3 ↓
+        <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
+          Ver ficha y descargar en Archive.org ↗
         </a>
       </div>
     </article>
@@ -301,11 +301,10 @@
     let ventanaReproductor = null;
 
     function abrirReproductor(url) {
-      // Si ya hay una sesión sonando en la mini-ventana, la reutiliza para que suenen de 1 en 1
       ventanaReproductor = window.open(
         url,
         'ReproductorDJRMC',
-        'width=460,height=160,menubar=no,toolbar=no,location=no,status=no'
+        'width=540,height=320,menubar=no,toolbar=no,location=no,status=no'
       );
       if (ventanaReproductor) {
         ventanaReproductor.focus();
