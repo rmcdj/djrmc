@@ -1,57 +1,254 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DJRMC | EL RENACIMIENTO</title>
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#090b12;color:#f7f7fb;font:16px/1.5 system-ui,Arial,sans-serif}
-    header{text-align:center;padding:0 0 30px;background:radial-gradient(ellipse at 50% 0,#54201f,transparent 65%)}
-    header img{display:block;width:100%;max-height:480px;object-fit:cover;object-position:center 42%}
-    h1{font-size:clamp(42px,9vw,78px);letter-spacing:.15em;margin:10px 0 0}
-    .kicker{color:#f1c56b;letter-spacing:.28em;font-weight:700;font-size:12px}
-    main{max-width:900px;margin:auto;padding:26px 18px 60px}
-    h2{font-size:clamp(24px,5vw,36px);letter-spacing:.12em;margin:0 0 8px}
-    .lead{color:#b7bdca;margin:0 0 28px}
-    .episodes{display:flex;flex-direction:column;gap:20px}
-    .card{border:1px solid #3b3540;border-radius:16px;padding:20px;background:linear-gradient(145deg,#1b1d29,#10131d);display:flex;gap:20px;align-items:center}
-    .card img{width:110px;height:110px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #3b3540}
-    .card-body{flex:1;min-width:0;width:100%}
-    .meta{font-size:12px;color:#f1c56b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-    .card h3{margin:0 0 6px;font-size:19px;color:#fff}
-    .card p{margin:0 0 14px;font-size:14px;color:#b7bdca}
-    .hearthis-player{display:block;width:100%;height:130px;border:0;border-radius:10px;overflow:hidden}
-    footer{text-align:center;color:#858da0;padding:24px;border-top:1px solid #272c39;font-size:12px}
-    @media(max-width:600px){.card{flex-direction:column;align-items:flex-start}.card img{width:100%;height:180px}}
+    :root {
+      --bg-dark: #090a0f;
+      --bg-card: #131620;
+      --accent-cyan: #00f0ff;
+      --accent-purple: #8a2be2;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #232838;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabecera / Portada */
+    header {
+      background: radial-gradient(circle at top center, #1b2036 0%, var(--bg-dark) 75%);
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .avatar-container {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+    }
+
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background-color: #000;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 0.25rem;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .bio {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* Tarjeta de Sesión */
+    .session-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .session-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .session-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .session-cover {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .session-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .session-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .session-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Reproductor de Audio Directo */
+    .player-wrapper {
+      background-color: #0d0f17;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+      filter: invert(90%) hue-rotate(180deg);
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+
+    /* Adaptación a móviles */
+    @media (max-width: 600px) {
+      h1 { font-size: 2.3rem; }
+      .session-header { flex-direction: column; text-align: center; }
+      .session-cover { width: 110px; height: 110px; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <img src="assets/alien-dj.png" alt="Alienígena DJ mezclando música">
-    <div class="kicker">SESIONES · PODCAST · MÚSICA</div>
+    <div class="avatar-container">
+      <img src="assets/alien-dj.png" alt="Alienígena DJ mezclando música">
+    </div>
+    <p class="tagline">SESIONES · PODCAST · MÚSICA</p>
     <h1>DJRMC</h1>
-    <div class="kicker">EL RENACIMIENTO</div>
+    <p class="subtitle">EL RENACIMIENTO</p>
+    <p class="bio">
+      Sesiones dedicadas a la electrónica en todos sus aspectos: desde Nu-Disco hasta Makina. Dale al play y disfruta.
+    </p>
   </header>
 
   <main>
-    <h2>EL RENACIMIENTO</h2>
-    <p class="lead">Sesiones dedicadas a la electrónica en todos sus aspectos: desde Nu-Disco hasta Makina. Dale al play y disfruta.</p>
+    <h2 class="section-title"><span></span> Sesiones Disponibles</h2>
 
-    <section class="episodes">
-      <article class="card">
-        <img src="assets/alien-dj.png" alt="DJRMC">
-        <div class="card-body">
-          <div class="meta">NU-DISCO · 2026 · 01:05:48</div>
-          <h3>A MIS NIÑOS DE 50 AÑOS (NU-DISCO)2026</h3>
-          <p>Sesión NU-DISCO con lo mejor de la música de ayer y de hoy.</p>
-          <iframe class="hearthis-player" scrolling="no" id="hearthis_at_track_1" src="https://hearthis.at" frameborder="0" allowtransparency allow="autoplay"></iframe>
+    <!-- INICIO DE SESIÓN 1 -->
+    <article class="session-card">
+      <div class="session-header">
+        <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
+        <div>
+          <p class="session-meta">NU-DISCO · 2026 · 01:05:48</p>
+          <h3 class="session-title">A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026</h3>
+          <p class="session-desc">Sesión NU-DISCO con lo mejor de la música de ayer y de hoy.</p>
         </div>
-      </article>
-    </section>
+      </div>
+      
+      <div class="player-wrapper">
+        <audio controls preload="none" src="https://archive.org">
+          Tu navegador no soporta el reproductor de audio.
+        </audio>
+      </div>
+    </article>
+    <!-- FIN DE SESIÓN 1 -->
+
   </main>
 
-  <footer>DJRMC · EL RENACIMIENTO</footer>
+  <footer>
+    DJRMC · EL RENACIMIENTO — MÚSICA LIBRE PARA DISFRUTAR
+  </footer>
+
 </body>
 </html>
 
