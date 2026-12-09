@@ -1,0 +1,7 @@
+DJRMC — paquete de diseño
+- index.html: vista previa de la página.
+- assets/alien-dj.png: imagen de cabecera.
+- INSTRUCCIONES_GOOGLE_SITES.txt: pasos para insertar el reproductor oficial del podcast completo.
+
+IMPORTANTE:
+Este paquete no se puede subir como una web terminada directamente a Google Sites. Google Sites se edita desde la cuenta Google del propietario. No tengo acceso a tu cuenta ni puedo publicar en ella. El archivo contiene el diseño y los materiales para montarlo; el reproductor debe insertarse con el código iframe oficial que se copia desde iVoox > Compartir > Podcast.

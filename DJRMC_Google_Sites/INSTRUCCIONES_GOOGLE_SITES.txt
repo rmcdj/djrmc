@@ -1,0 +1,14 @@
+CÓDIGO PARA GOOGLE SITES — DJRMC / EL RENACIMIENTO
+
+1) En iVoox, abre la ficha pública del podcast EL RENACIMIENTO.
+2) Pulsa Compartir.
+3) Elige el widget/reproductor del PODCAST completo (no el de un episodio).
+4) Copia el código iframe oficial.
+5) En Google Sites: Insertar > Incorporar > Código de inserción.
+6) Pega el iframe, pulsa Siguiente y luego Insertar.
+7) Ajusta el alto del bloque para que se vea el listado de episodios.
+
+Feed RSS facilitado:
+https://feeds.ivoox.com/feed_fg_f13240414_filtro_1.xml
+
+NOTA: el reproductor de podcast completo de iVoox muestra el listado de episodios y se actualiza cuando publicas nuevos episodios. Para evitar depender de una dirección de reproductor deducida, utiliza el iframe oficial que iVoox genera desde Compartir.
