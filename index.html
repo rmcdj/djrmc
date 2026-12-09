@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="no-referrer">
   <title>DJRMC | EL RENACIMIENTO</title>
   <style>
     :root {
@@ -182,10 +181,32 @@
       gap: 0.75rem;
     }
 
+    .play-btn {
+      background: linear-gradient(135deg, var(--accent-cyan), #0099ff);
+      color: #000000;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .play-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.01);
+    }
+
     audio {
       width: 100%;
       height: 44px;
       outline: none;
+      display: none;
     }
 
     .direct-link {
@@ -246,9 +267,10 @@
       </div>
       
       <div class="player-wrapper">
-        <audio controls preload="none" referrerpolicy="no-referrer" src="https://archive.org">
-          Tu navegador no soporta el reproductor de audio.
-        </audio>
+        <button class="play-btn" onclick="activarAudio(this, 'https://archive.org')">
+          ▶ ESCUCHAR SESIÓN AHORA
+        </button>
+        <audio controls></audio>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
           Abrir o descargar MP3 directo ↗
         </a>
@@ -268,9 +290,10 @@
       </div>
       
       <div class="player-wrapper">
-        <audio controls preload="none" referrerpolicy="no-referrer" src="https://archive.org">
-          Tu navegador no soporta el reproductor de audio.
-        </audio>
+        <button class="play-btn" onclick="activarAudio(this, 'https://archive.org')">
+          ▶ ESCUCHAR SESIÓN AHORA
+        </button>
+        <audio controls></audio>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
           Abrir o descargar MP3 directo ↗
         </a>
@@ -285,18 +308,19 @@
   </footer>
 
   <script>
-    const reproductores = document.querySelectorAll('audio');
-    reproductores.forEach(reproductor => {
-      reproductor.addEventListener('play', () => {
-        reproductores.forEach(otro => {
-          if (otro !== reproductor) {
-            otro.pause();
-          }
-        });
-      });
-    });
+    function activarAudio(boton, url) {
+      // Pausar cualquier otro reproductor abierto
+      document.querySelectorAll('audio').forEach(a => a.pause());
+
+      const reproductor = boton.nextElementSibling;
+      boton.style.display = 'none';
+      reproductor.style.display = 'block';
+      reproductor.src = url;
+      reproductor.play();
+    }
   </script>
 
 </body>
 </html>
+
 
