@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>DJRMC | EL RENACIMIENTO</title>
   <style>
     :root {
@@ -238,14 +239,14 @@
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
         <div>
-          <p class="session-meta">NU-DISCO · 2026 · 00:08:52</p>
+          <p class="session-meta">NU-DISCO · 2026 · 01:15:48</p>
           <h3 class="session-title">LOCO DE REMATE 1 (NU-DISCO) 2026</h3>
           <p class="session-desc">Sesión NU-DISCO cargada de energía y temazos electrónicos para subir las pulsaciones.</p>
         </div>
       </div>
       
       <div class="player-wrapper">
-        <audio controls src="https://archive.org">
+        <audio controls referrerpolicy="no-referrer" src="https://archive.org">
           Tu navegador no soporta el reproductor de audio.
         </audio>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
@@ -267,7 +268,7 @@
       </div>
       
       <div class="player-wrapper">
-        <audio controls src="https://archive.org">
+        <audio controls referrerpolicy="no-referrer" src="https://archive.org">
           Tu navegador no soporta el reproductor de audio.
         </audio>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
@@ -283,8 +284,18 @@
     DJRMC · EL RENACIMIENTO — MÚSICA LIBRE PARA DISFRUTAR
   </footer>
 
+  <script>
+    const audios = document.querySelectorAll('audio');
+    audios.forEach(audio => {
+      audio.addEventListener('play', () => {
+        audios.forEach(other => {
+          if (other !== audio) other.pause();
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>
-
 
 
