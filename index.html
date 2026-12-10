@@ -300,10 +300,10 @@
       </div>
       
       <div class="session-actions">
-        <button class="play-session-btn" onclick="reproducirSesion('card-2', 'LOCO DE REMATE 1 (NU-DISCO) 2026', 'https://archive.org')">
+        <button class="play-session-btn" onclick="reproducirSesion('card-2', 'LOCO DE REMATE 1 (NU-DISCO) 2026', 'loco-de-remate-01-10-10-2026')">
           ▶ Escuchar Sesión Ahora
         </button>
-        <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
+        <a class="direct-link" href="#" onclick="descargarSesion(event, 'loco-de-remate-01-10-10-2026')">
           Descargar MP3 directo ↗
         </a>
       </div>
@@ -320,10 +320,10 @@
       </div>
       
       <div class="session-actions">
-        <button class="play-session-btn" onclick="reproducirSesion('card-1', 'A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026', 'https://archive.org')">
+        <button class="play-session-btn" onclick="reproducirSesion('card-1', 'A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026', 'a-mis-ninos-de-50-nu-disco-2026')">
           ▶ Escuchar Sesión Ahora
         </button>
-        <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
+        <a class="direct-link" href="#" onclick="descargarSesion(event, 'a-mis-ninos-de-50-nu-disco-2026')">
           Descargar MP3 directo ↗
         </a>
       </div>
@@ -335,13 +335,19 @@
   </footer>
 
   <script>
-    function reproducirSesion(cardId, titulo, url) {
+    function construirUrlMp3(idSesion) {
+      return 'https://' + 'archive.org/download/' + idSesion + '/' + idSesion + '.mp3';
+    }
+
+    function reproducirSesion(cardId, titulo, idSesion) {
       const audio = document.getElementById('mainAudio');
       const tituloDisplay = document.getElementById('trackTitle');
       const statusDisplay = document.getElementById('playerStatus');
+      const urlCompleta = construirUrlMp3(idSesion);
 
       audio.pause();
-      audio.src = url;
+      audio.src = urlCompleta;
+      audio.load();
       statusDisplay.textContent = 'Cargando audio...';
       tituloDisplay.textContent = titulo;
 
@@ -354,6 +360,7 @@
       document.querySelectorAll('.session-card').forEach(card => card.classList.remove('active'));
       document.getElementById(cardId).classList.add('active');
     }
-  </script>
-</body>
-</html>
+
+    function descargarSesion(evento, idSesion) {
+      evento.preventDefault();
+
