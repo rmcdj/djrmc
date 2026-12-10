@@ -99,6 +99,44 @@
       flex: 1;
     }
 
+    /* Reproductor Único Central */
+    .master-player {
+      background: linear-gradient(145deg, #161b2c, #0f121d);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+    }
+
+    .now-playing-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .now-playing-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    audio {
+      width: 100%;
+      height: 44px;
+      outline: none;
+    }
+
     .section-title {
       font-size: 1.4rem;
       text-transform: uppercase;
@@ -129,9 +167,9 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .session-card:hover {
-      border-color: rgba(0, 240, 255, 0.4);
-      transform: translateY(-2px);
+    .session-card.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
     }
 
     .session-header {
@@ -193,7 +231,6 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      text-decoration: none;
       transition: opacity 0.2s ease, transform 0.1s ease;
     }
 
@@ -245,10 +282,17 @@
   </header>
 
   <main>
+    <!-- REPRODUCTOR ÚNICO CENTRAL -->
+    <section class="master-player">
+      <p class="now-playing-label" id="playerStatus">Reproductor DJRMC · Listo</p>
+      <div class="now-playing-title" id="trackTitle">Pulsa "Escuchar Sesión Ahora" en la sesión que quieras</div>
+      <audio id="mainAudio" controls></audio>
+    </section>
+
     <h2 class="section-title"><span></span> Sesiones Disponibles</h2>
 
     <!-- INICIO DE SESIÓN 2 -->
-    <article class="session-card">
+    <article class="session-card" id="card-2">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
         <div>
@@ -259,18 +303,18 @@
       </div>
       
       <div class="session-actions">
-        <button class="play-session-btn" onclick="abrirReproductor('https://archive.org')">
+        <button class="play-session-btn" onclick="reproducirSesion('card-2', 'LOCO DE REMATE 1 (NU-DISCO) 2026', 'https://archive.org')">
           ▶ Escuchar Sesión Ahora
         </button>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
-          Ver ficha y descargar en Archive.org ↗
+          Descargar MP3 directo ↗
         </a>
       </div>
     </article>
     <!-- FIN DE SESIÓN 2 -->
 
     <!-- INICIO DE SESIÓN 1 -->
-    <article class="session-card">
+    <article class="session-card" id="card-1">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
         <div>
@@ -281,11 +325,11 @@
       </div>
       
       <div class="session-actions">
-        <button class="play-session-btn" onclick="abrirReproductor('https://archive.org')">
+        <button class="play-session-btn" onclick="reproducirSesion('card-1', 'A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026', 'https://archive.org')">
           ▶ Escuchar Sesión Ahora
         </button>
         <a class="direct-link" href="https://archive.org" target="_blank" rel="noopener">
-          Ver ficha y descargar en Archive.org ↗
+          Descargar MP3 directo ↗
         </a>
       </div>
     </article>
@@ -298,19 +342,21 @@
   </footer>
 
   <script>
-    let ventanaReproductor = null;
+    function reproducirSesion(cardId, titulo, url) {
+      const audio = document.getElementById('mainAudio');
+      const tituloDisplay = document.getElementById('trackTitle');
+      const statusDisplay = document.getElementById('playerStatus');
 
-    function abrirReproductor(url) {
-      ventanaReproductor = window.open(
-        url,
-        'ReproductorDJRMC',
-        'width=540,height=320,menubar=no,toolbar=no,location=no,status=no'
-      );
-      if (ventanaReproductor) {
-        ventanaReproductor.focus();
-      }
-    }
-  </script>
+      audio.pause();
+      audio.src = url;
+      statusDisplay.textContent = 'Cargando audio...';
+      tituloDisplay.textContent = titulo;
 
-</body>
-</html>
+      audio.play().then(() => {
+        statusDisplay.textContent = 'Sonando ahora · DJRMC';
+      }).catch(() => {
+        statusDisplay.textContent = 'Pulsa el triángulo ▶ de la barra para iniciar';
+      });
+
+      document.querySelectorAll('.session-card').forEach(card => card.classList.remove('active'));
+
