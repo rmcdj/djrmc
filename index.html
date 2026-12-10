@@ -190,11 +190,26 @@
 
     <h2 class="section-title"><span></span> Sesiones Disponibles</h2>
 
+    <article class="session-card" id="card-3">
+      <div class="session-header">
+        <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
+        <div>
+          <p class="session-meta">NU-DISCO · 2026 · 01:12:41</p>
+          <h3 class="session-title">LOCO DE REMATE 4 (NU-DISCO) 2026</h3>
+          <p class="session-desc">Sesión NU-DISCO con clásicos electrónicos y ritmo sin descanso.</p>
+        </div>
+      </div>
+      <div class="session-actions">
+        <button class="play-session-btn" onclick="reproducirSesion('card-3', 'LOCO DE REMATE 4 (NU-DISCO) 2026', 'loco-de-remate-04-03-12-2026')">▶ Escuchar Sesión Ahora</button>
+        <a class="direct-link" href="#" onclick="descargarSesion(event, 'loco-de-remate-04-03-12-2026')">Descargar MP3 directo ↗</a>
+      </div>
+    </article>
+
     <article class="session-card" id="card-2">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
         <div>
-          <p class="session-meta">NU-DISCO · 2026 · 00:08:52</p>
+          <p class="session-meta">NU-DISCO · 2026 · 01:02:18</p>
           <h3 class="session-title">LOCO DE REMATE 1 (NU-DISCO) 2026</h3>
           <p class="session-desc">Sesión NU-DISCO cargada de energía y temazos electrónicos para subir las pulsaciones.</p>
         </div>
@@ -243,13 +258,4 @@
         statusDisplay.textContent = 'Pulsa el triángulo ▶ de la barra para iniciar';
       });
       document.querySelectorAll('.session-card').forEach(function(c) { c.classList.remove('active'); });
-      document.getElementById(cardId).classList.add('active');
-    }
-    function descargarSesion(evento, idSesion) {
-      evento.preventDefault();
-      window.open(construirUrlMp3(idSesion), '_blank', 'noopener');
-    }
-  </script>
-</body>
-</html>
 
