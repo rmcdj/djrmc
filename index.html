@@ -14,13 +14,7 @@
       --text-muted: #9ca3af;
       --border-color: #232838;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-dark);
@@ -30,14 +24,12 @@
       display: flex;
       flex-direction: column;
     }
-
     header {
       background: radial-gradient(circle at top center, #1b2036 0%, var(--bg-dark) 75%);
       text-align: center;
       padding: 4rem 1.5rem 3rem;
       border-bottom: 1px solid var(--border-color);
     }
-
     .avatar-container {
       width: 170px;
       height: 170px;
@@ -47,7 +39,6 @@
       background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
       box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
     }
-
     .avatar-container img {
       width: 100%;
       height: 100%;
@@ -56,7 +47,6 @@
       display: block;
       background-color: #000;
     }
-
     .tagline {
       font-size: 0.85rem;
       letter-spacing: 3px;
@@ -65,7 +55,6 @@
       font-weight: 700;
       margin-bottom: 0.5rem;
     }
-
     h1 {
       font-size: 3.2rem;
       font-weight: 900;
@@ -75,7 +64,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .subtitle {
       font-size: 1.3rem;
       letter-spacing: 5px;
@@ -83,22 +71,8 @@
       color: var(--text-muted);
       margin-bottom: 1.5rem;
     }
-
-    .bio {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    main {
-      max-width: 850px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 3rem;
-      flex: 1;
-    }
-
+    .bio { max-width: 620px; margin: 0 auto; color: var(--text-muted); font-size: 1.05rem; }
+    main { max-width: 850px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; flex: 1; }
     .master-player {
       background: linear-gradient(145deg, #161b2c, #0f121d);
       border: 1px solid rgba(0, 240, 255, 0.35);
@@ -110,7 +84,6 @@
       top: 1rem;
       z-index: 100;
     }
-
     .now-playing-label {
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -119,7 +92,6 @@
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
-
     .now-playing-title {
       font-size: 1.1rem;
       font-weight: 800;
@@ -129,13 +101,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    audio {
-      width: 100%;
-      height: 44px;
-      outline: none;
-    }
-
+    audio { width: 100%; height: 44px; outline: none; }
     .section-title {
       font-size: 1.4rem;
       text-transform: uppercase;
@@ -147,7 +113,6 @@
       align-items: center;
       gap: 0.75rem;
     }
-
     .section-title span {
       display: inline-block;
       width: 10px;
@@ -156,7 +121,6 @@
       border-radius: 50%;
       box-shadow: 0 0 10px var(--accent-cyan);
     }
-
     .session-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -165,49 +129,12 @@
       margin-bottom: 1.5rem;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-
-    .session-card.active {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
-    }
-
-    .session-header {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .session-cover {
-      width: 85px;
-      height: 85px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border-color);
-    }
-
-    .session-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .session-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 0.35rem;
-    }
-
-    .session-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
+    .session-card.active { border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.12); }
+    .session-header { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.25rem; }
+    .session-cover { width: 85px; height: 85px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-color); }
+    .session-meta { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.3rem; }
+    .session-title { font-size: 1.3rem; font-weight: 800; color: #ffffff; margin-bottom: 0.35rem; }
+    .session-desc { color: var(--text-muted); font-size: 0.95rem; }
     .session-actions {
       display: flex;
       justify-content: space-between;
@@ -217,7 +144,6 @@
       padding-top: 1rem;
       border-top: 1px solid var(--border-color);
     }
-
     .play-session-btn {
       background: linear-gradient(135deg, var(--accent-cyan), #0099ff);
       color: #000000;
@@ -230,34 +156,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      transition: opacity 0.2s ease, transform 0.1s ease;
     }
-
-    .play-session-btn:hover {
-      opacity: 0.9;
-      transform: scale(1.02);
-    }
-
-    .direct-link {
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .direct-link:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-    }
-
+    .play-session-btn:hover { opacity: 0.9; }
+    .direct-link { font-size: 0.85rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600; }
+    .direct-link:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; }
     @media (max-width: 600px) {
       h1 { font-size: 2.3rem; }
       .session-header { flex-direction: column; text-align: center; }
@@ -275,9 +178,7 @@
     <p class="tagline">SESIONES · PODCAST · MÚSICA</p>
     <h1>DJRMC</h1>
     <p class="subtitle">EL RENACIMIENTO</p>
-    <p class="bio">
-      Sesiones dedicadas a la electrónica en todos sus aspectos: desde Nu-Disco hasta Makina. Dale al play y disfruta.
-    </p>
+    <p class="bio">Sesiones dedicadas a la electrónica en todos sus aspectos: desde Nu-Disco hasta Makina. Dale al play y disfruta.</p>
   </header>
 
   <main>
@@ -298,14 +199,9 @@
           <p class="session-desc">Sesión NU-DISCO cargada de energía y temazos electrónicos para subir las pulsaciones.</p>
         </div>
       </div>
-      
       <div class="session-actions">
-        <button class="play-session-btn" onclick="reproducirSesion('card-2', 'LOCO DE REMATE 1 (NU-DISCO) 2026', 'loco-de-remate-01-10-10-2026')">
-          ▶ Escuchar Sesión Ahora
-        </button>
-        <a class="direct-link" href="#" onclick="descargarSesion(event, 'loco-de-remate-01-10-10-2026')">
-          Descargar MP3 directo ↗
-        </a>
+        <button class="play-session-btn" onclick="reproducirSesion('card-2', 'LOCO DE REMATE 1 (NU-DISCO) 2026', 'loco-de-remate-01-10-10-2026')">▶ Escuchar Sesión Ahora</button>
+        <a class="direct-link" href="#" onclick="descargarSesion(event, 'loco-de-remate-01-10-10-2026')">Descargar MP3 directo ↗</a>
       </div>
     </article>
 
@@ -318,49 +214,42 @@
           <p class="session-desc">Sesión NU-DISCO con lo mejor de la música de ayer y de hoy.</p>
         </div>
       </div>
-      
       <div class="session-actions">
-        <button class="play-session-btn" onclick="reproducirSesion('card-1', 'A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026', 'a-mis-ninos-de-50-nu-disco-2026')">
-          ▶ Escuchar Sesión Ahora
-        </button>
-        <a class="direct-link" href="#" onclick="descargarSesion(event, 'a-mis-ninos-de-50-nu-disco-2026')">
-          Descargar MP3 directo ↗
-        </a>
+        <button class="play-session-btn" onclick="reproducirSesion('card-1', 'A MIS NIÑOS DE 50 AÑOS (NU-DISCO) 2026', 'a-mis-ninos-de-50-nu-disco-2026')">▶ Escuchar Sesión Ahora</button>
+        <a class="direct-link" href="#" onclick="descargarSesion(event, 'a-mis-ninos-de-50-nu-disco-2026')">Descargar MP3 directo ↗</a>
       </div>
     </article>
   </main>
 
-  <footer>
-    DJRMC · EL RENACIMIENTO — MÚSICA LIBRE PARA DISFRUTAR
-  </footer>
+  <footer>DJRMC · EL RENACIMIENTO — MÚSICA LIBRE PARA DISFRUTAR</footer>
 
   <script>
     function construirUrlMp3(idSesion) {
       return 'https://' + 'archive.org/download/' + idSesion + '/' + idSesion + '.mp3';
     }
-
     function reproducirSesion(cardId, titulo, idSesion) {
-      const audio = document.getElementById('mainAudio');
-      const tituloDisplay = document.getElementById('trackTitle');
-      const statusDisplay = document.getElementById('playerStatus');
-      const urlCompleta = construirUrlMp3(idSesion);
-
+      var audio = document.getElementById('mainAudio');
+      var tituloDisplay = document.getElementById('trackTitle');
+      var statusDisplay = document.getElementById('playerStatus');
+      var urlCompleta = construirUrlMp3(idSesion);
       audio.pause();
       audio.src = urlCompleta;
       audio.load();
       statusDisplay.textContent = 'Cargando audio...';
       tituloDisplay.textContent = titulo;
-
-      audio.play().then(() => {
+      audio.play().then(function() {
         statusDisplay.textContent = 'Sonando ahora · DJRMC';
-      }).catch(() => {
+      }).catch(function() {
         statusDisplay.textContent = 'Pulsa el triángulo ▶ de la barra para iniciar';
       });
-
-      document.querySelectorAll('.session-card').forEach(card => card.classList.remove('active'));
+      document.querySelectorAll('.session-card').forEach(function(c) { c.classList.remove('active'); });
       document.getElementById(cardId).classList.add('active');
     }
-
     function descargarSesion(evento, idSesion) {
       evento.preventDefault();
+      window.open(construirUrlMp3(idSesion), '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
 
