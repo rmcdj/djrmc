@@ -99,7 +99,6 @@
       flex: 1;
     }
 
-    /* Reproductor Único Central */
     .master-player {
       background: linear-gradient(145deg, #161b2c, #0f121d);
       border: 1px solid rgba(0, 240, 255, 0.35);
@@ -282,7 +281,6 @@
   </header>
 
   <main>
-    <!-- REPRODUCTOR ÚNICO CENTRAL -->
     <section class="master-player">
       <p class="now-playing-label" id="playerStatus">Reproductor DJRMC · Listo</p>
       <div class="now-playing-title" id="trackTitle">Pulsa "Escuchar Sesión Ahora" en la sesión que quieras</div>
@@ -291,12 +289,11 @@
 
     <h2 class="section-title"><span></span> Sesiones Disponibles</h2>
 
-    <!-- INICIO DE SESIÓN 2 -->
     <article class="session-card" id="card-2">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
         <div>
-          <p class="session-meta">NU-DISCO · 2026 · 01:15:48</p>
+          <p class="session-meta">NU-DISCO · 2026 · 00:08:52</p>
           <h3 class="session-title">LOCO DE REMATE 1 (NU-DISCO) 2026</h3>
           <p class="session-desc">Sesión NU-DISCO cargada de energía y temazos electrónicos para subir las pulsaciones.</p>
         </div>
@@ -311,9 +308,7 @@
         </a>
       </div>
     </article>
-    <!-- FIN DE SESIÓN 2 -->
 
-    <!-- INICIO DE SESIÓN 1 -->
     <article class="session-card" id="card-1">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
@@ -333,8 +328,6 @@
         </a>
       </div>
     </article>
-    <!-- FIN DE SESIÓN 1 -->
-
   </main>
 
   <footer>
@@ -359,4 +352,8 @@
       });
 
       document.querySelectorAll('.session-card').forEach(card => card.classList.remove('active'));
-
+      document.getElementById(cardId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
