@@ -32,6 +32,11 @@
     .session-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); }
     .play-session-btn { background: linear-gradient(135deg, var(--accent-cyan), #0099ff); color: #000000; font-weight: 800; font-size: 0.95rem; border: none; border-radius: 10px; padding: 0.75rem 1.5rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
     .play-session-btn:hover { opacity: 0.9; }
+    .vote-group { display: inline-flex; gap: 0.5rem; align-items: center; }
+    .vote-btn { background-color: #1c2130; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.45rem 0.85rem; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s ease; }
+    .vote-btn:hover { border-color: var(--accent-cyan); }
+    .vote-btn.voted-like { background-color: rgba(0, 240, 255, 0.15); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .vote-btn.voted-dislike { background-color: rgba(239, 68, 68, 0.15); border-color: #ef4444; color: #f87171; }
     .direct-link { font-size: 0.85rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600; }
     .direct-link:hover { text-decoration: underline; }
     footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; }
@@ -118,7 +123,6 @@
       </div>
     </article>
 
-
     <article class="session-card" id="card-4">
       <div class="session-header">
         <img class="session-cover" src="assets/alien-dj.png" alt="DJRMC">
@@ -181,7 +185,6 @@
   </main>
 
   <footer>DJRMC · EL RENACIMIENTO — MÚSICA LIBRE PARA DISFRUTAR</footer>
-
   <script>
     function construirUrlMp3(idSesion) {
       return 'https://' + 'archive.org/download/' + idSesion + '/' + idSesion + '.mp3';
@@ -211,7 +214,54 @@
       evento.preventDefault();
       window.open(construirUrlMp3(idSesion), '_blank', 'noopener');
     }
+    (function() {
+      var espacio = 'djrmc-el-renacimiento-votos';
+      var tarjetas = document.querySelectorAll('.session-card');
+      tarjetas.forEach(function(tarjeta) {
+        var id = tarjeta.id;
+        var zonaAcciones = tarjeta.querySelector('.session-actions');
+        if (!id || !zonaAcciones) return;
+        var grupoVotos = document.createElement('div');
+        grupoVotos.className = 'vote-group';
+        grupoVotos.innerHTML =
+          '<button class="vote-btn" id="like-' + id + '">👍 <span>0</span></button>' +
+          '<button class="vote-btn" id="dislike-' + id + '">👎 <span>0</span></button>';
+        var enlaceDescarga = zonaAcciones.querySelector('.direct-link');
+        zonaAcciones.insertBefore(grupoVotos, enlaceDescarga);
+        var btnLike = grupoVotos.querySelector('#like-' + id);
+        var btnDislike = grupoVotos.querySelector('#dislike-' + id);
+        var votoGuardado = localStorage.getItem('voto_' + id);
+        if (votoGuardado === 'like') btnLike.classList.add('voted-like');
+        if (votoGuardado === 'dislike') btnDislike.classList.add('voted-dislike');
+        function cargarContador(tipo, elementoSpan) {
+          fetch('https://counterapi.dev' + espacio + '/' + id + '-' + tipo)
+            .then(function(r) { return r.json(); })
+            .then(function(d) { if (typeof d.count === 'number') elementoSpan.textContent = d.count; })
+            .catch(function() {});
+        }
+        cargarContador('like', btnLike.querySelector('span'));
+        cargarContador('dislike', btnDislike.querySelector('span'));
+        function votar(tipo) {
+          var actual = localStorage.getItem('voto_' + id);
+          if (actual === tipo) return;
+          localStorage.setItem('voto_' + id, tipo);
+          btnLike.classList.toggle('voted-like', tipo === 'like');
+          btnDislike.classList.toggle('voted-dislike', tipo === 'dislike');
+          var span = (tipo === 'like' ? btnLike : btnDislike).querySelector('span');
+          span.textContent = parseInt(span.textContent || '0', 10) + 1;
+          fetch('https://counterapi.dev' + espacio + '/' + id + '-' + tipo + '/up')
+            .then(function(r) { return r.json(); })
+            .then(function(d) { if (typeof d.count === 'number') span.textContent = d.count; })
+            .catch(function() {});
+        }
+        btnLike.addEventListener('click', function() { votar('like'); });
+        btnDislike.addEventListener('click', function() { votar('dislike'); });
+      });
+    })();
   </script>
 </body>
 </html>
+
+
+
 
